@@ -1,0 +1,37 @@
+# On va mettre une liste de chose à faire et on mets un signe distinctif à chaque étape en fin de ligne quand elle à été faite
+
+N'hésiter pas à rajouter des étapes sur la liste 
+
+#Signe distinctif "$"
+
+
+python3 -m venv x402-env (créer un environnement virtuel)
+source x402-env/bin/activate (activer l'envirronement virtuel)
+
+#Pour commencer il faut installer les dépendances nécessaires : 
+
+
+Après avoir téléchargé le fichier requirements.txt dans l'arborescence des fichier et l'avoir placé dans le dossier qui contient l'environnement virtuel
+
+(Le dossier x402-env et requirements.txt doivent être dans le même dossier)
+
+
+pip install -r requirements.txt 
+
+
+Pour désactiver l'environnement virtuel :
+
+deactivate
+
+
+#Liste :
+
+    Client pour la transaction $
+    
+    Server pour la transaction $
+
+    Escrow (séquestre)
+
+    Server pour remboursement de la transaction
+
+    Client pour remboursement de la transaction 
