@@ -1,5 +1,3 @@
-# Protocole X402r V2 , Lucas et Kais
-
 import hashlib
 import json
 import time
@@ -105,16 +103,42 @@ def capture(info, amount, fee):
     etats[h]["capturable"] -= amount
     etats[h]["refundable"] += net
 
-# Annule le paiement : l'argent encore dans la boite est rendu au client.
-# C'est le remboursement avant que le marchand soit paye.
+
+# L'argent encore bloque dans la boite retourne au client (void et reclaim font ca).
+# Renvoie le montant rendu. Refuse s'il n'y a plus rien de bloque.
+def rendre_au_client(info, h):
+    montant = etats[h]["capturable"]
+    if montant == 0:
+        raise Exception("rien a rendre au client")
+
+    soldes["sequestre"] -= montant
+    soldes[info["payer"]] = soldes.get(info["payer"], 0) + montant
+    etats[h]["capturable"] = 0
+    return montant
+
+
 def void(info):
-    pass
+    h = get_hash(info)
+    if h not in etats:
+        raise Exception("paiement inconnu")          # jamais autorise
+
+    rendre_au_client(info, h)
 
 
 # Si le marchand n'a pas pris l'argent avant la date limite,
 # le client le recupere lui-meme pour qu'il ne reste pas bloqué.
+# Possible seulement APRES la date limite de capture (authorization_expiry).
 def reclaim(info):
-    pass
+    if time.time() < info["authorization_expiry"]:
+        raise Exception("date limite pas encore atteinte")   # le marchand peut encore capturer
+
+    h = get_hash(info)
+    if h not in etats:
+        raise Exception("paiement inconnu")          # jamais autorise
+
+    rendre_au_client(info, h)
+
+
 
 
 # Rembourse le client apres que le marchand a ete paye.
@@ -126,6 +150,12 @@ def refund(info, amount):
 # Le client gele le paiement s'il y a un probleme.
 # Tant que c'est gele, le marchand ne peut pas recuperer l'argent.
 def freeze(info):
+    pass
+
+
+# Le client demande un remboursement en donnant une raison.
+# Le marchand ou l'arbitre accepte ou refuse ensuite.
+def request_refund(info, reason):
     pass
 
 
