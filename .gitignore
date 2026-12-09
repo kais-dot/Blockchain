@@ -1,0 +1,14 @@
+.env
+lib/
+out/
+cache/
+broadcast/
+__pycache__/
+.venv/
+# deploiement local, regenere a chaque lancement
+/deployment.json
+# resultats regeneres par run_all.sh et run_sepolia.sh ; seules les adresses Base Sepolia sont gardees
+results/*
+!results/sepolia/
+results/sepolia/*
+!results/sepolia/deployment.json

@@ -1,0 +1,26 @@
+[profile.default]
+src = "src"
+out = "out"
+libs = ["lib"]
+solc = "0.8.33"
+evm_version = "cancun"
+optimizer = true
+optimizer_runs = 200
+via_ir = true
+# Deploy.s.sol ecrit deployment.json
+fs_permissions = [{ access = "write", path = "./deployment.json" }]
+
+# Adapter "lib/x402r-contracts" si les contrats officiels sont ranges ailleurs.
+auto_detect_remappings = false
+remappings = [
+    "x402r/=lib/x402r-contracts/src/",
+    "x402r-test/=lib/x402r-contracts/test/",
+    "forge-std/=lib/x402r-contracts/lib/forge-std/src/",
+    "commerce-payments/=lib/x402r-contracts/lib/commerce-payments/src/",
+    "commerce-payments-test/=lib/x402r-contracts/lib/commerce-payments/test/",
+    "permit2/=lib/x402r-contracts/lib/commerce-payments/lib/permit2/src/",
+    "solady/=lib/x402r-contracts/lib/solady/src/",
+    "solady/utils/=lib/x402r-contracts/lib/solady/src/utils/",
+    "openzeppelin-contracts/=lib/x402r-contracts/lib/openzeppelin-contracts/",
+    "@openzeppelin/contracts/=lib/x402r-contracts/lib/openzeppelin-contracts/contracts/",
+]
